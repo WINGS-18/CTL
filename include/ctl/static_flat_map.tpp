@@ -3,6 +3,7 @@
 #include "ctl/static_flat_map.hpp"
 #include "ctl/core/assert.hpp"
 #include <algorithm>
+#include <utility>
 
 namespace ctl {
     
@@ -106,6 +107,29 @@ namespace ctl {
     }
 
     template<typename KeyType, typename ValueType, std::size_t Size>
+    inline void static_flat_map<KeyType, ValueType, Size>::insert(const KeyType& key, ValueType&& val) {
+        auto endIt = m_keys.begin() + m_size;
+        auto foundPosition = lowerBound(key);
+        
+        std::size_t index = foundPosition - m_keys.begin();
+        if(foundPosition != endIt && *foundPosition == key) {
+            m_values[index] = std::move(val);
+            return;
+        }
+
+        CTL_ASSERT(m_size < Size, "cannot insert into a full container");
+        
+        for (std::size_t i = m_size; i > index; --i) {
+            m_keys[i] = std::move(m_keys[i - 1]);
+            m_values[i] = std::move(m_values[i - 1]);
+        }
+
+        m_keys[index] = key;
+        m_values[index] = std::move(val);
+        ++m_size;
+    }
+
+    template<typename KeyType, typename ValueType, std::size_t Size>
     inline void static_flat_map<KeyType, ValueType, Size>::unsortedInsert(const KeyType& key, const ValueType& val) {
         CTL_ASSERT(m_size < Size, "cannot insert into a full container");
         
@@ -159,6 +183,13 @@ namespace ctl {
 
     template<typename KeyType, typename ValueType, std::size_t Size>
     bool static_flat_map<KeyType, ValueType, Size>::contains(const KeyType& key) noexcept {
+        auto endIt = m_keys.begin() + m_size;
+
+        return find(key) != endIt;
+    }
+
+    template<typename KeyType, typename ValueType, std::size_t Size>
+    bool static_flat_map<KeyType, ValueType, Size>::contains(const KeyType& key) const noexcept {
         auto endIt = m_keys.begin() + m_size;
 
         return find(key) != endIt;

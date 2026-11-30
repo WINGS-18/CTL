@@ -33,12 +33,14 @@ namespace ctl {
         inline const ValueType& at(const KeyType& key) const noexcept;
 
         void insert(const KeyType& key, const ValueType& val);
+        void insert(const KeyType& key, ValueType&& val);
         
         bool empty() const noexcept;
         std::size_t size() const noexcept;
         std::size_t capacity() const noexcept;
 
         bool contains(const KeyType& key) noexcept;
+        bool contains(const KeyType& key) const noexcept;
 
         std::span<const KeyType> keys() const noexcept;
         
