@@ -28,8 +28,7 @@ namespace ctl {
         constexpr static_flat_map(std::initializer_list<pair> list);
         
         inline ValueType& operator[] (const KeyType& key);
-        inline const ValueType& operator[] (const KeyType& key) const noexcept;
-        inline ValueType& at(const KeyType& key);
+        inline ValueType& at(const KeyType& key) noexcept;
         inline const ValueType& at(const KeyType& key) const noexcept;
 
         void insert(const KeyType& key, const ValueType& val);
@@ -39,7 +38,6 @@ namespace ctl {
         std::size_t size() const noexcept;
         std::size_t capacity() const noexcept;
 
-        bool contains(const KeyType& key) noexcept;
         bool contains(const KeyType& key) const noexcept;
 
         std::span<const KeyType> keys() const noexcept;

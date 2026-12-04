@@ -44,21 +44,7 @@ namespace ctl {
     }
     
     template<typename KeyType, typename ValueType, std::size_t Size>
-    inline const ValueType& static_flat_map<KeyType, ValueType, Size>::operator[] (const KeyType& key) const noexcept {
-        auto endIt = m_keys.begin() + m_size;
-        auto foundKey = find(key);
-
-        if(foundKey != endIt && *foundKey == key) {
-            int index = foundKey - m_keys.begin();
-            return m_values[index];
-        }
-        
-        CTL_PANIC("Key not found");
-        
-    }
-    
-    template<typename KeyType, typename ValueType, std::size_t Size>
-    inline ValueType& static_flat_map<KeyType, ValueType, Size>::at(const KeyType& key) {
+    inline ValueType& static_flat_map<KeyType, ValueType, Size>::at(const KeyType& key) noexcept {
         auto foundKey = find(key);
         auto endIt = m_keys.begin() + m_size;
 
@@ -179,13 +165,6 @@ namespace ctl {
     template<typename KeyType, typename ValueType, std::size_t Size>
     std::size_t static_flat_map<KeyType, ValueType, Size>::capacity() const noexcept {
         return Size;
-    }
-
-    template<typename KeyType, typename ValueType, std::size_t Size>
-    bool static_flat_map<KeyType, ValueType, Size>::contains(const KeyType& key) noexcept {
-        auto endIt = m_keys.begin() + m_size;
-
-        return find(key) != endIt;
     }
 
     template<typename KeyType, typename ValueType, std::size_t Size>

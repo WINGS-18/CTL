@@ -9,11 +9,7 @@ namespace ctl {
     ring_buffer<T>::ring_buffer(std::size_t capacity)
         : m_data(capacity), m_capacity(capacity) {}
 
-    template<typename T>
-    std::vector<T>& ring_buffer<T>::getData() noexcept {
-        return m_data;
-    }
-    
+
     template<typename T>
     const std::vector<T>& ring_buffer<T>::getData() const noexcept {
         return m_data;
@@ -110,14 +106,6 @@ namespace ctl {
 
     template<typename T>
     T& ring_buffer<T>::operator[] (std::size_t index) {
-        CTL_ASSERT(index < m_size, "index out of range");
-        
-        auto logicalIndex = (m_head + index) % m_capacity;
-        return m_data[logicalIndex];
-    }
-    
-    template<typename T>
-    const T& ring_buffer<T>::operator[] (std::size_t index) const {
         CTL_ASSERT(index < m_size, "index out of range");
         
         auto logicalIndex = (m_head + index) % m_capacity;

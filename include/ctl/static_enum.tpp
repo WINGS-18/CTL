@@ -18,11 +18,6 @@ namespace ctl {
     }
 
     template<typename KeyType, std::size_t Size, std::integral ValueType>
-    inline const ValueType& static_enum<KeyType, Size, ValueType>::operator[] (const KeyType& key) const {
-        return m_data[key];
-    }
-
-    template<typename KeyType, std::size_t Size, std::integral ValueType>
     constexpr static_flat_map<KeyType, ValueType, Size> static_enum<KeyType, Size, ValueType>::initialize(std::initializer_list<KeyType> keys, ValueType startingValue) {
         static_flat_map<KeyType, ValueType, Size> map;
         for(const auto& key : keys) {
