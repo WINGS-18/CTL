@@ -43,6 +43,7 @@ namespace ctl {
         const std::vector<T>& getData() const noexcept;
 
         T& operator[] (std::size_t index);
+        const T& operator[] (std::size_t index) const;
 
     public:
         ring_buffer(const ring_buffer&) = default;
