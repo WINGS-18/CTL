@@ -48,7 +48,7 @@ namespace ctl {
         auto find(const KeyType& key) noexcept;
         auto find(const KeyType& key) const noexcept;
         constexpr void sort();
-        void unsortedInsert(const KeyType& key, const ValueType& val);
+        constexpr void unsortedInsert(const KeyType& key, const ValueType& val);
         
     public:
         static_flat_map() = default;

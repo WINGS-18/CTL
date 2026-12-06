@@ -14,7 +14,12 @@ namespace ctl {
 
     template<typename KeyType, std::size_t Size, std::integral ValueType>
     inline ValueType& static_enum<KeyType, Size, ValueType>::operator[] (const KeyType& key) {
-        return m_data[key];
+        return m_data.at(key);
+    }
+
+    template<typename KeyType, std::size_t Size, std::integral ValueType>
+    inline const ValueType& static_enum<KeyType, Size, ValueType>::operator[] (const KeyType& key) const {
+        return m_data.at(key);
     }
 
     template<typename KeyType, std::size_t Size, std::integral ValueType>

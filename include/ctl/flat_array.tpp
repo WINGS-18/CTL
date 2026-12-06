@@ -2,20 +2,27 @@
 
 #include "ctl/flat_array.hpp"
 #include "ctl/core/assert.hpp"
+#include <algorithm>
+#include <cstddef>
 
 namespace ctl {
 
     template<typename T>
     flat_array<T>::flat_array(std::initializer_list<std::initializer_list<T>> list) {
-        std::size_t rows = list.size();
-        std::size_t cols = list.begin()->size();
-        m_rows = rows;
-        m_cols = cols;
+        if (list.size() == 0)   return;
 
-        m_data.resize(rows * cols);
-        int i = 0;
+        std::size_t cols = list.begin()->size();
+        CTL_ASSERT(cols > 0, "flat_array rows cannot be empty");
+
+        m_rows = list.size();
+        m_cols = cols;
+        
+        m_data.resize(m_rows * m_cols);
+
+        std::size_t i = 0;
         for(const auto& row : list) {
-            int j = 0;
+            std::size_t j = 0;
+            CTL_ASSERT(row.size() == cols, "jagged initializer_list: all rows must have equal length");
             for(const auto& val : row) {
                 (*this)(i, j) = val;
                 j++;

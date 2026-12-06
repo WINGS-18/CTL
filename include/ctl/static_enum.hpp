@@ -14,6 +14,7 @@ namespace ctl {
         constexpr static_enum(std::initializer_list<KeyType> keys, ValueType startingValue);
 
         inline ValueType& operator[] (const KeyType& key);
+        inline const ValueType& operator[] (const KeyType& key) const;
 
     private:
         constexpr static_flat_map<KeyType, ValueType, Size> initialize(std::initializer_list<KeyType> keys, ValueType startingValue);

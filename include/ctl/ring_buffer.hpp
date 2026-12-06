@@ -27,8 +27,7 @@ namespace ctl {
         
         void push(const T& data) noexcept;
         void push(T&& data) noexcept;
-        
-        T& emplace_back() noexcept;
+        T& claim() noexcept;
 
         void pop() noexcept;
 

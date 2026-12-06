@@ -1,5 +1,6 @@
 #pragma once
 
+#include "ctl/core/assert.hpp"
 #include "ctl/table.hpp"
 
 namespace ctl {
@@ -10,7 +11,11 @@ namespace ctl {
 
     template<typename DataType, typename RowKey, std::size_t RowSize, typename ColKey, std::size_t ColSize>
     table<DataType, RowKey, RowSize, ColKey, ColSize>::table(static_enum<RowKey, RowSize, std::size_t> squareMap, flat_array<DataType> data)
-        : m_data(data) , m_rowIndices(squareMap), m_columnIndices(squareMap) {}
+        : m_data(data) , m_rowIndices(squareMap), m_columnIndices(squareMap) {
+
+        CTL_ASSERT(m_data.rows() == RowSize, "flat_array row count does not match table RowSize");
+        CTL_ASSERT(m_data.columns() == ColSize, "flat_array column count does not match table ColSize");
+    }
     
     template<typename DataType, typename RowKey, std::size_t RowSize, typename ColKey, std::size_t ColSize>
     table<DataType, RowKey, RowSize, ColKey, ColSize>::table(static_enum<RowKey, RowSize, std::size_t> rowIndices, static_enum<ColKey, ColSize, std::size_t> colIndices)
@@ -18,7 +23,11 @@ namespace ctl {
 
     template<typename DataType, typename RowKey, std::size_t RowSize, typename ColKey, std::size_t ColSize>
     table<DataType, RowKey, RowSize, ColKey, ColSize>::table(static_enum<RowKey, RowSize, std::size_t> rowIndices, static_enum<ColKey, ColSize, std::size_t> colIndices, flat_array<DataType> data)
-    : m_data(data), m_rowIndices(rowIndices), m_columnIndices(colIndices) {}
+        : m_data(data), m_rowIndices(rowIndices), m_columnIndices(colIndices) {
+
+        CTL_ASSERT(m_data.rows() == RowSize, "flat_array row count does not match table RowSize");
+        CTL_ASSERT(m_data.columns() == ColSize, "flat_array column count does not match table ColSize");
+    }
     
     template<typename DataType, typename RowKey, std::size_t RowSize, typename ColKey, std::size_t ColSize>
     DataType& table<DataType, RowKey, RowSize, ColKey, ColSize>::operator() (const RowKey& row, const ColKey& col) noexcept {

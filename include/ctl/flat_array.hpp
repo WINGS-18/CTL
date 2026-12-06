@@ -8,8 +8,8 @@ namespace ctl {
     class flat_array {
     private:
         std::vector<T> m_data;
-        std::size_t m_rows;
-        std::size_t m_cols;
+        std::size_t m_rows {0};
+        std::size_t m_cols {0};
     
 
     public:

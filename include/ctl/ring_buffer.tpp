@@ -7,7 +7,10 @@ namespace ctl {
 
     template<typename T>
     ring_buffer<T>::ring_buffer(std::size_t capacity)
-        : m_data(capacity), m_capacity(capacity) {}
+        : m_data(capacity), m_capacity(capacity) {
+
+        CTL_ASSERT(capacity > 0, "ring_buffer capacity must be greater than zero");
+    }
 
 
     template<typename T>
@@ -46,8 +49,8 @@ namespace ctl {
     }
     
     template<typename T>
-    T& ring_buffer<T>::emplace_back() noexcept {
-        CTL_ASSERT(m_size < m_capacity, "emplace_back() called on full container");
+    T& ring_buffer<T>::claim() noexcept {
+        CTL_ASSERT(m_size < m_capacity, "cannot claim slot for full container");
 
         T& data = m_data[m_tail];
         m_tail = (m_tail + 1) % m_capacity;

@@ -116,7 +116,7 @@ namespace ctl {
     }
 
     template<typename KeyType, typename ValueType, std::size_t Size>
-    inline void static_flat_map<KeyType, ValueType, Size>::unsortedInsert(const KeyType& key, const ValueType& val) {
+    inline constexpr void static_flat_map<KeyType, ValueType, Size>::unsortedInsert(const KeyType& key, const ValueType& val) {
         CTL_ASSERT(m_size < Size, "cannot insert into a full container");
         
         m_size++;
