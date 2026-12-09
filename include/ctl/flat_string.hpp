@@ -8,8 +8,8 @@ namespace ctl {
     class flat_string {
     private:
         std::string m_data;
-        std::size_t m_rows;
-        std::size_t m_cols;
+        std::size_t m_rows {0};
+        std::size_t m_cols {0};
 
     public:
         flat_string(std::size_t rows, std::size_t cols, char defaultValue) : m_rows(rows), m_cols(cols) {
@@ -32,6 +32,12 @@ namespace ctl {
 
     public:
         inline char& operator() (std::size_t row, std::size_t col) {
+            CTL_ASSERT(row < m_rows && col < m_cols, "index out of range");
+            
+            return m_data[(row * (m_cols + 1)) + col];
+        }
+
+        inline const char& operator() (std::size_t row, std::size_t col) const {
             CTL_ASSERT(row < m_rows && col < m_cols, "index out of range");
             
             return m_data[(row * (m_cols + 1)) + col];
