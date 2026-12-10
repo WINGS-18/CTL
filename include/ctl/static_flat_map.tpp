@@ -180,6 +180,11 @@ namespace ctl {
     }
 
     template<typename KeyType, typename ValueType, std::size_t Size>
+    std::span<const ValueType> static_flat_map<KeyType, ValueType, Size>::values() const noexcept {
+        return {m_values.data(), m_size};
+    }
+
+    template<typename KeyType, typename ValueType, std::size_t Size>
     auto static_flat_map<KeyType, ValueType, Size>::lowerBound(const KeyType& key) {
         return std::lower_bound(m_keys.begin(), m_keys.begin() + m_size, key);
     }

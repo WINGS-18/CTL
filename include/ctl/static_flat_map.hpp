@@ -41,6 +41,7 @@ namespace ctl {
         bool contains(const KeyType& key) const noexcept;
 
         std::span<const KeyType> keys() const noexcept;
+        std::span<const ValueType> values() const noexcept;
         
     private:
         auto lowerBound(const KeyType& key);
