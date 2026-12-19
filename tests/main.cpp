@@ -1,10 +1,10 @@
-#include "ctl/ring_buffer.hpp"
-#include "ctl/flat_array.hpp"
-#include "ctl/flat_string.hpp"
+// #include "ctl/ring_buffer.hpp"
+// #include "ctl/flat_array.hpp"
+// #include "ctl/flat_string.hpp"
 #include "ctl/static_flat_map.hpp"
-#include "ctl/table.hpp"
-#include "ctl/static_enum.hpp"
-#include <cstddef>
+// #include "ctl/table.hpp"
+// #include "ctl/static_enum.hpp"
+// #include <cstddef>
 #include <ostream>
 #include <string>
 #include <string_view>
@@ -38,22 +38,22 @@ int main() {
     // //     std::cout << std::endl;
     // // }
 
-    // // ctl::static_flat_map<std::string, int, 8> map = {{"A", 1}, {"C", 4}, {"D", 3}, {"B", 68}, {"AA", 33}};
-    // // std::cout << map["A"] << "\n";
-    // // map["H"] = 6;
-    // // //map["J"] = 6;
-    // // std::cout << map["H"] << "\n";
-    // // std::cout << map["J"] << "\n";
+    ctl::static_flat_map<std::string, int, 8> map = {{"A", 1}, {"C", 4}, {"D", 3}, {"B", 68}, {"AA", 33}};
+    std::cout << map["A"] << "\n";
+    map["H"] = 6;
+    map["J"] = 6;
+    std::cout << map["H"] << "\n";
+    std::cout << map["J"] << "\n";
     
-    // // map.insert("F", 15);
-    // // std::cout << map["F"];
+    map.insert("F", 15);
+    std::cout << map["F"];
 
-    // // auto at = map.at("H");
-    // // std::cout << "H" << ", " << at << std::endl;
+    auto at = map.at("H");
+    std::cout << "H" << ", " << at << std::endl;
 
-    // // std::cout << "cap: " << map.capacity() << std::endl;
-    // // std::cout << "empty: " << map.empty() << std::endl;
-    // // std::cout << "size: " << map.size() << std::endl;
+    std::cout << "cap: " << map.capacity() << std::endl;
+    std::cout << "empty: " << map.empty() << std::endl;
+    std::cout << "size: " << map.size() << std::endl;
     
     // // ctl::static_enum<std::string_view, 2, std::size_t> rowMap = {"Zero", "One"};
     // // ctl::static_enum<std::string_view, 3, std::size_t> colMap = {"Zero", "One", "Two"};
