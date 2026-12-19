@@ -126,27 +126,22 @@ namespace ctl {
 
     template<typename KeyType, typename ValueType, std::size_t Size>
     constexpr void static_flat_map<KeyType, ValueType, Size>::sort() {
-        std::array<std::size_t, Size> indexes{};
-        for(std::size_t i = 0; i < m_size; i++) {
-            indexes[i] = i;
+        for (std::size_t i = 1; i < m_size; ++i) {
+            KeyType key = std::move(m_keys[i]);
+            ValueType val = std::move(m_values[i]);
+            
+            std::size_t j = i;
+            while (j > 0 && key < m_keys[j - 1]) {
+                m_keys[j] = std::move(m_keys[j - 1]);
+                m_values[j] = std::move(m_values[j - 1]);
+                --j;
+            }
+            
+            m_keys[j] = std::move(key);
+            m_values[j] = std::move(val);
         }
-
-        std::sort(indexes.begin(), indexes.begin() + m_size, [&] (std::size_t a, std::size_t b) {
-            return m_keys[a] < m_keys[b];
-        });
-        
-        std::array<KeyType, Size> sortedKeys;
-        std::array<ValueType, Size> sortedValues;
-
-        for(std::size_t i = 0; i < m_size; i++) {
-            sortedKeys[i] = std::move(m_keys[indexes[i]]);
-            sortedValues[i] = std::move(m_values[indexes[i]]);
-        }
-
-        m_keys = std::move(sortedKeys);
-        m_values= std::move(sortedValues);
-
     }
+
 
     template<typename KeyType, typename ValueType, std::size_t Size>
     bool static_flat_map<KeyType, ValueType, Size>::empty() const noexcept {
